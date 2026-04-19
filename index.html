@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Pax Funèbre ASBL — Pompes funèbres</title>
+  <meta name="description" content="La seule ASBL de pompes funèbres en Belgique. Funérailles dignes et écologiques à partir de 1 500 €, sans actionnaires. Appelez le 02 273 01 49.">
+  <link rel="icon" href="https://lepaxfunebre.be/assets/imgs/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MODAL SCANDALE -->
+<div class="modal-overlay" id="scandalModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal__header" style="position:relative">
+      <button class="modal__close" id="modalClose" aria-label="Fermer">✕</button>
+      <span style="display:inline-block;background:rgba(200,168,75,.18);border:1px solid rgba(200,168,75,.38);color:var(--gold-l);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 13px;border-radius:50px;margin-bottom:14px">Alerte — Belgique, 2025</span>
+      <h2 style="color:var(--white);font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.25;margin-bottom:10px;max-width:none">Scandale funéraire : un corps enlevé et embaumé sans consentement</h2>
+      <p style="color:rgba(255,255,255,.72);font-size:.9rem;margin:0;max-width:none">L'affaire Michel Etienne — documentée à la demande de sa famille</p>
+    </div>
+    <div class="modal__body">
+      <div style="position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;margin-bottom:24px">
+        <iframe src="https://www.youtube.com/embed/KvmRfRxP9PU" title="Scandale funéraire — Affaire Michel Etienne" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%"></iframe>
+      </div>
+
+      <p style="color:var(--text-mid);font-size:.95rem;margin-bottom:20px;text-align:justify;hyphens:auto">Michel Etienne s'éteint le 5 juin 2025 au CHR de Namur. Son fils Éric contacte plusieurs pompes funèbres, en précisant à chacune qu'il ne signera rien avant le retour de sa sœur. Malgré cela, l'entreprise Bodson enlève le corps de l'hôpital le soir même — <strong>sans document signé, sans mandat familial, sans permis de transport</strong>.</p>
+
+      <div style="margin-bottom:24px">
+        <div class="modal__fact">
+          <span class="modal__fact-icon">⚠️</span>
+          <p style="font-size:.9rem;color:var(--text-mid);margin:0">Le lendemain matin, Éric apprend que son père « est déjà chez eux » — sans qu'il ait rien signé ni autorisé.</p>
+        </div>
+        <div class="modal__fact">
+          <span class="modal__fact-icon">💉</span>
+          <p style="font-size:.9rem;color:var(--text-mid);margin:0">Un <strong>embaumement complet</strong> est pratiqué sans accord : injection de produits de conservation, drainage du sang. Bodson réclame ensuite ~700 € pour ces soins imposés.</p>
+        </div>
+        <div class="modal__fact">
+          <span class="modal__fact-icon">😰</span>
+          <p style="font-size:.9rem;color:var(--text-mid);margin:0">Le corps restitué est méconnaissable : sac mortuaire plein de sang, thorax et bras marqués d'injections, volume doublé. Les vêtements du défunt ont disparu.</p>
+        </div>
+        <div class="modal__fact">
+          <span class="modal__fact-icon">📰</span>
+          <p style="font-size:.9rem;color:var(--text-mid);margin:0">Ces pratiques ne sont pas isolées : la RTBF et <em>L'Avenir</em> ont documenté des cas similaires, dont des pots-de-vin versés à des hôpitaux pour s'approprier des défunts.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--gold-bg);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:28px">
+        <p style="font-size:.88rem;color:var(--g800);margin:0;font-style:italic">« Sans mandat signé de la famille, sortir un corps d'un hôpital relève du Far West. Le soin de conservation sans bon de commande signé est illégal. »</p>
+        <span style="font-size:.8rem;color:var(--text-light);font-weight:600;display:block;margin-top:8px">Nicolas Charles-Pirlot — Prosecteur UCLouvain, expert funéraire</span>
+      </div>
+
+      <p style="font-size:.88rem;color:var(--text-mid);margin-bottom:24px;text-align:justify;hyphens:auto">Le Pax Funèbre est la seule ASBL de pompes funèbres en Belgique. Pas d'actionnaires, pas de marge commerciale — nous intervenons uniquement dans l'intérêt des familles.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <a href="tel:+3222730149" class="btn btn-phone btn-lg" onclick="document.getElementById('scandalModal').classList.remove('open')">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          Nous appeler : 02 273 01 49
+        </a>
+        <button class="btn btn-outline" onclick="document.getElementById('scandalModal').classList.remove('open')">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <img src="https://lepaxfunebre.be/assets/imgs/logo.png" alt="Logo Le Pax Funèbre">
+      <span class="navbar__logo-text">Le Pax Funèbre
+        <span class="navbar__logo-sub">ASBL — Pompes funèbres philanthropiques</span>
+      </span>
+    </a>
+    <div class="navbar__nav" id="navMenu">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="organiser.html">Organiser les funérailles</a>
+      <a href="ecologiques.html">Funérailles écologiques</a>
+      <a href="islamiques.html">Funérailles islamiques</a>
+      <a href="qui-sommes-nous.html">Qui sommes-nous ?</a>
+    </div>
+    <a href="tel:+3222730149" class="navbar__phone">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      02 273 01 49
+    </a>
+    <button class="navbar__toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__overlay"></div>
+  <div class="container">
+    <div class="hero__content">
+      <span class="hero__badge">La seule ASBL de pompes funèbres en Belgique</span>
+      <h1 class="hero__title" style="font-size:clamp(2.8rem,5.5vw,4.8rem);line-height:1.1">Des funérailles dignes,<br><em>à prix coûtant.</em></h1>
+      <p class="hero__subtitle">Sans actionnaires. Sans marge commerciale. Nous organisons les obsèques <strong style="color:#fff">avec vous</strong>, dans le respect de votre proche et de vos valeurs — depuis 2010.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="kicker">Pourquoi nous choisir</span>
+      <h2>Trois engagements, une mission</h2>
+      <p class="lead">Nous croyons que chaque famille mérite des funérailles dignes, quels que soient ses moyens ou ses convictions.</p>
+    </div>
+    <div class="grid-3">
+      <div class="pillar-card fade-in">
+        <div class="pillar-card__icon">💶</div>
+        <h3>Abordable</h3>
+        <div class="pillar-card__num">1 500 €</div>
+        <div class="pillar-card__label">prix coûtant — tout compris</div>
+        <p>Corbillard, matériel funéraire, fleurs, accompagnement complet inclus. Aucun actionnaire à rémunérer.</p>
+      </div>
+      <div class="pillar-card fade-in">
+        <div class="pillar-card__icon">🤝</div>
+        <h3>Humain &amp; participatif</h3>
+        <div class="pillar-card__num">300+</div>
+        <div class="pillar-card__label">bénévoles formés à votre service</div>
+        <p>Vous organisez les obsèques avec nous, pas pour nous. Nos bénévoles vous accompagnent à chaque étape.</p>
+      </div>
+      <div class="pillar-card fade-in">
+        <div class="pillar-card__icon">🌿</div>
+        <h3>Écologique</h3>
+        <div class="pillar-card__num">0</div>
+        <div class="pillar-card__label">produit de conservation invasif</div>
+        <p>Du Pack Sanitaire Funéraire à l'humusation, des alternatives respectueuses de l'environnement et du défunt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="section section--light">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="kicker">Le déroulement</span>
+      <h2>Comment organiser les funérailles ?</h2>
+      <p class="lead">En trois étapes simples, nous vous guidons du premier appel jusqu'à la succession.</p>
+    </div>
+    <div class="grid-2">
+      <div class="fade-in">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Vous nous contactez par téléphone</h3>
+            <p>Appelez le <a href="tel:+3222730149" style="color:var(--g700);font-weight:700">02 273 01 49</a>. Nous vous guidons sur les premiers gestes à accomplir, que le décès soit survenu à domicile, à l'hôpital ou dans un home.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Nous organisons ensemble les obsèques</h3>
+            <p>Un bénévole formé vous rend visite. Ensemble, vous planifiez l'enterrement ou la crémation : rites, lieux, fleurs, documents administratifs. Vous n'êtes jamais seul.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Nous organisons ensemble la succession</h3>
+            <p>Après les obsèques, nous vous aidons à naviguer les démarches administratives liées à la succession.</p>
+          </div>
+        </div>
+        <div style="margin-top:32px;text-align:center">
+          <a href="organiser.html" class="btn btn-outline btn-lg">Guide complet des étapes →</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px" class="fade-in">
+        <a href="https://www.youtube.com/watch?v=kFGZrM0gMbs" target="_blank" rel="noopener" class="video-card" style="display:block;color:inherit;text-decoration:none">
+          <div class="video-card__thumb">
+            <img src="https://i.ytimg.com/vi/kFGZrM0gMbs/maxresdefault.jpg" alt="Le premier appel" loading="lazy">
+            <div class="video-card__play"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(0,0,0,.5)"/><path d="M32 26L58 40L32 54Z" fill="white"/></svg></div>
+          </div>
+          <div class="video-card__body">
+            <h3>Étape 1 — Le premier appel</h3>
+            <p>Comment se déroule le contact avec notre équipe.</p>
+          </div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=QjhQf04VHoE" target="_blank" rel="noopener" class="video-card" style="display:block;color:inherit;text-decoration:none">
+          <div class="video-card__thumb">
+            <img src="https://i.ytimg.com/vi/QjhQf04VHoE/maxresdefault.jpg" alt="Organiser les obsèques ensemble" loading="lazy">
+            <div class="video-card__play"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="40" fill="rgba(0,0,0,.5)"/><path d="M32 26L58 40L32 54Z" fill="white"/></svg></div>
+          </div>
+          <div class="video-card__body">
+            <h3>Étape 2 — Organiser les obsèques</h3>
+            <p>Comment nous planifions ensemble les funérailles.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAS PRIS EN CHARGE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="kicker">Notre champ d'action</span>
+      <h2>Tous les cas pris en charge</h2>
+      <p class="lead">Nous intervenons quelle que soit la situation du défunt ou de la famille.</p>
+    </div>
+    <div class="case-grid fade-in">
+      <div class="case-item"><div class="case-icon">🏠</div><div class="case-text">Décès à domicile</div></div>
+      <div class="case-item"><div class="case-icon">🏥</div><div class="case-text">Décès à l'hôpital</div></div>
+      <div class="case-item"><div class="case-icon">🏡</div><div class="case-text">Décès en home ou maison de repos</div></div>
+      <div class="case-item"><div class="case-icon">📋</div><div class="case-text">Personne dépendante d'un CPAS</div></div>
+      <div class="case-item"><div class="case-icon">🔬</div><div class="case-text">Don de corps à la science</div></div>
+      <div class="case-item"><div class="case-icon">💛</div><div class="case-text">Décès tragique d'un enfant</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section--light">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="kicker">Nos services</span>
+      <h2>Des funérailles adaptées à chacun</h2>
+    </div>
+    <div class="grid-3 fade-in">
+      <a href="organiser.html" class="page-card" style="text-decoration:none">
+        <div class="page-card__img"><img src="https://lepaxfunebre.be/assets/imgs/blog-1.jpg" alt="Organiser les funérailles" loading="lazy"></div>
+        <div class="page-card__body">
+          <h3>Organiser les funérailles</h3>
+          <p>Guide complet des démarches, documents nécessaires et étapes à suivre lors d'un décès en Belgique.</p>
+          <span class="btn btn-outline">En savoir plus</span>
+        </div>
+      </a>
+      <a href="ecologiques.html" class="page-card" style="text-decoration:none">
+        <div class="page-card__img"><img src="https://lepaxfunebre.be/assets/imgs/blog-3.jpg" alt="Funérailles écologiques" loading="lazy"></div>
+        <div class="page-card__body">
+          <h3>Funérailles écologiques</h3>
+          <p>Humusation, sarcomusation, Pack Sanitaire Funéraire : des alternatives innovantes et respectueuses.</p>
+          <span class="btn btn-outline">Découvrir</span>
+        </div>
+      </a>
+      <a href="islamiques.html" class="page-card" style="text-decoration:none">
+        <div class="page-card__img"><img src="https://lepaxfunebre.be/assets/imgs/islam.jpeg" alt="Funérailles islamiques" loading="lazy"></div>
+        <div class="page-card__body">
+          <h3>Funérailles<br>islamiques</h3>
+          <p>Prise en charge respectueuse selon les rites islamiques, avec des laveuses et laveurs qualifiés.</p>
+          <span class="btn btn-outline">En savoir plus</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRESSE -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="kicker">Ils parlent de nous</span>
+      <h2>Une mission reconnue</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:52px" class="fade-in">
+      <a href="https://www.rtlplay.be/coute-que-coute-p_8465/mourir-moins-cher-c_13035657" target="_blank" rel="noopener" class="press-badge" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.9)">📺 RTL-TVI — « Mourir moins cher »</a>
+      <a href="https://www.youtube.com/watch?v=fLnBDNNz7Fs" target="_blank" rel="noopener" class="press-badge" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.9)">🎥 Les funérailles les moins chères de Belgique</a>
+      <a href="https://www.youtube.com/watch?v=Rglupp6vj9M" target="_blank" rel="noopener" class="press-badge" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.9)">🎥 Les funérailles écohumanistes</a>
+    </div>
+    <div class="quote-block fade-in" style="max-width:720px;margin:0 auto">
+      <p class="quote-text">Notre ASBL accompagne les familles depuis 2010 avec une seule conviction : chaque personne mérite des funérailles dignes, quels que soient ses moyens.</p>
+      <span class="quote-author">Nicolas Charles-Pirlot — Formateur EFP &amp; Prosecteur UCLouvain</span>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS + CONTACT -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2 fade-in">
+      <div>
+        <span class="kicker" style="margin-bottom:12px;display:inline-block">À propos</span>
+        <h2>Une ASBL, pas une entreprise commerciale</h2>
+        <p class="lead" style="margin:16px 0 24px;text-align:justify;hyphens:auto">Le Pax Funèbre est fédéré au <strong>Mouvement Clanic</strong>, un réseau de plus de 300 associations belges. Aucun subside, aucun actionnaire — nous fonctionnons grâce à plus de <strong>300 bénévoles formés</strong>.</p>
+        <ul style="display:flex;flex-direction:column;gap:13px;margin-bottom:32px">
+          <li style="display:flex;align-items:center;gap:12px;color:var(--text-mid)"><span style="color:var(--g600);font-weight:700">✓</span>ASBL sans but lucratif — N° 0831.355.227</li>
+          <li style="display:flex;align-items:center;gap:12px;color:var(--text-mid)"><span style="color:var(--g600);font-weight:700">✓</span>Créée en 2010, active partout en Belgique</li>
+          <li style="display:flex;align-items:center;gap:12px;color:var(--text-mid)"><span style="color:var(--g600);font-weight:700">✓</span>Bénévoles formés par un prosecteur UCLouvain</li>
+          <li style="display:flex;align-items:center;gap:12px;color:var(--text-mid)"><span style="color:var(--g600);font-weight:700">✓</span>Réseau de 300+ associations partenaires</li>
+        </ul>
+        <a href="qui-sommes-nous.html" class="btn btn-outline">Notre histoire →</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="info-card" style="border-top:4px solid var(--gold)">
+          <div style="font-size:2rem;margin-bottom:10px">📞</div>
+          <h4 style="margin-bottom:6px">Disponibles pour vous</h4>
+          <p style="font-size:.9rem;color:var(--text-mid);margin:0 0 12px">Un décès vient de survenir ? Contactez-nous maintenant.</p>
+          <a href="tel:+3222730149" style="font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--g700);text-decoration:none">02 273 01 49</a>
+        </div>
+        <div class="info-card">
+          <div style="font-size:2rem;margin-bottom:10px">📧</div>
+          <h4 style="margin-bottom:6px">Par email</h4>
+          <a href="mailto:lepaxfunebre@gmail.com" style="color:var(--g700);font-weight:500">lepaxfunebre@gmail.com</a>
+        </div>
+        <div class="info-card">
+          <div style="font-size:2rem;margin-bottom:10px">📄</div>
+          <h4 style="margin-bottom:6px">Télécharger notre procédure</h4>
+          <p style="font-size:.88rem;color:var(--text-mid);margin:0 0 12px">Guide complet des étapes lors d'un décès en Belgique.</p>
+          <a href="https://lepaxfunebre.be/assets/LA-PROCEDURE-DU-PAX-FUNEBRE-compresse%20(1).pdf" target="_blank" class="btn btn-outline" style="font-size:.88rem;padding:10px 20px">Télécharger le PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="https://lepaxfunebre.be/assets/imgs/logo.png" alt="Le Pax Funèbre ASBL">
+        <p>Pompes funèbres philanthropiques et écologiques en Belgique. ASBL sans but lucratif depuis 2010.</p>
+        <br>
+        <div class="footer__social">
+          <a href="https://www.facebook.com/Le.Pax.Funebre.asbl/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="organiser.html">Organiser les funérailles</a></li>
+          <li><a href="ecologiques.html">Funérailles écologiques</a></li>
+          <li><a href="islamiques.html">Funérailles islamiques</a></li>
+          <li><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Documents</h4>
+        <ul>
+          <li><a href="https://lepaxfunebre.be/assets/LA-PROCEDURE-DU-PAX-FUNEBRE-compresse%20(1).pdf" target="_blank">La procédure (PDF)</a></li>
+          <li><a href="organiser.html">Documents nécessaires</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="tel:+3222730149" class="footer__phone-big">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          02 273 01 49
+        </a>
+        <div class="footer__contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:lepaxfunebre@gmail.com" style="color:inherit">lepaxfunebre@gmail.com</a>
+        </div>
+        <div class="footer__contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Rue de Wavre 22, 1325 Chaumont-Gistoux</span>
+        </div>
+        <div class="footer__contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span>N° entreprise : 0831.355.227</span>
+        </div>
+      </div>
+    </div>
+    <hr class="footer__hr">
+    <div class="footer__bottom">
+      <span>© 2025 Le Pax Funèbre ASBL — Tous droits réservés</span>
+      <span>ASBL sans but lucratif — Belgique</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+3222730149" class="mobile-cta">📞 Appeler maintenant</a>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navbar').classList.toggle('open'));
+  const obs = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Modal
+  const modal = document.getElementById('scandalModal');
+  function openModal() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  setTimeout(openModal, 1200);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  document.querySelectorAll('[onclick*="scandalModal"]').forEach(el => {
+    el.removeAttribute('onclick');
+    el.addEventListener('click', closeModal);
+  });
+</script>
+</body>
+</html>
